@@ -1,0 +1,44 @@
+[project]
+name = "mprofile"
+version = "0.2.0"
+description = "Python port of mprofile (MySQL profiler)"
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Tokuhiro Matsuno" }]
+requires-python = ">=3.10"
+keywords = ["mysql", "profile"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Topic :: Database",
+]
+dependencies = [
+    "PyMySQL>=1.1",
+]
+
+[project.urls]
+Homepage = "https://github.com/tokuhirom/mprofile-python"
+
+[project.scripts]
+mpdump = "mprofile.mpdump:main"
+mpfilter = "mprofile.mpfilter:main"
+mpreport = "mprofile.mpreport:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "ruff>=0.14",
+]
+
+[build-system]
+requires = ["uv_build>=0.11,<0.12"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+addopts = "--doctest-modules"
+testpaths = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]
