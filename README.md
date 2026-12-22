@@ -6,18 +6,22 @@ Original repo is here: https://github.com/kazuho/mprofile
 
 ## DEPENDENCIES
 
-  * Python 2.6+(json module)
-  * MySQL-python
+  * Python 3.10+
+  * [PyMySQL](https://pypi.org/project/PyMySQL/) (pure Python, no C extension needed)
 
 ## INSTALL
 
-On CentOS:
+With [uv](https://docs.astral.sh/uv/):
 
-    % sudo yum install MySQL-python
+    % uv tool install git+https://github.com/tokuhirom/mprofile-python.git
 
-Other systems:
+Or run it without installing:
 
-    % pip install --user git+git://github.com/tokuhirom/mprofile-python.git
+    % uvx --from git+https://github.com/tokuhirom/mprofile-python.git mpdump --help
+
+With pip:
+
+    % pip install --user git+https://github.com/tokuhirom/mprofile-python.git
 
 ## SYNOPSIS
 
@@ -29,7 +33,7 @@ usage: mpdump [-h] [--host HOST] [--interval INTERVAL] [--mycnf MYCNF]
               [--password PASSWORD] [--port PORT] [--user USER]
               [--socket SOCKET] [--samples SAMPLES] [-v]
 
-optional arguments:
+options:
   -h, --help           show this help message and exit
   --host HOST          address of MySQL server
   --interval INTERVAL  interval between samples (default: 0.1sec)
@@ -46,7 +50,7 @@ optional arguments:
 
 First, take a dump file. This script runs 'SHOW FULL PROCESSLIST' periodically.
 
-    % ./mpdump > mpdump.txt
+    % mpdump > mpdump.txt
 
 Then, replace variable parameters by 'mpfilter' command. And collect the result by mpreport command.
 
@@ -62,11 +66,23 @@ I don't want to install DBI/DBD::mysql and dependent modules for the server.
 
 ### How do I install these scripts to servers, that protected by firewall?
 
-Clone this repo and run following command on your OSX machine.
+Build a wheel on your machine, and copy it (and PyMySQL's wheel) to the server.
 
-    > shar mp* | pbcopy
+    > uv build
+    > uv export --no-dev --no-emit-project --format requirements.txt > requirements.txt
+    > pip download -d dist -r requirements.txt
+    > scp dist/*.whl server:
 
-Then, paste it on the terminal, that connected to remote server.
+Then install them on the server.
+
+    % pip install --user --no-index *.whl
+
+## DEVELOPMENT
+
+    % uv sync
+    % uv run pytest
+    % uv run ruff check
+    % uv run ruff format
 
 ## LICENSE
 
